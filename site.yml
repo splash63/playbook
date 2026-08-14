@@ -1,0 +1,32 @@
+---
+- name: Install and configure ClickHouse
+  hosts: clickhouse
+  become: true
+  roles:
+    - role: clickhouse
+  post_tasks:
+    # "create database" is specific to this environment (LightHouse/Vector
+    # expect a "logs" database to exist) - it is not generic ClickHouse
+    # setup, so it stays as a playbook-level task rather than living inside
+    # the reusable clickhouse role.
+    - name: Create logs database
+      ansible.builtin.command: "clickhouse-client -q 'create database logs;'"
+      register: create_db
+      failed_when: create_db.rc != 0 and create_db.rc != 82
+      changed_when: create_db.rc == 0
+
+- name: Install and configure vector
+  hosts: vector
+  roles:
+    - role: vector
+
+# LightHouse depends on ClickHouse being reachable over HTTP from the
+# browser, but that is a runtime dependency between two different hosts, not
+# something Ansible's role `dependencies:` can express (dependencies only
+# run other roles on the *same* host). Instead, the dependency is enforced
+# by ordering: the clickhouse play above runs first, and the lighthouse
+# play only starts once it has finished for every host in the batch.
+- name: Install and configure LightHouse
+  hosts: lighthouse
+  roles:
+    - role: lighthouse

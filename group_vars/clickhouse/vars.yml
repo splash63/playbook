@@ -1,0 +1,4 @@
+---
+# ansible-clickhouse (AlexeySetevoi) role variables.
+# Full variable reference: https://github.com/AlexeySetevoi/ansible-clickhouse
+clickhouse_version: "22.3.3.44"

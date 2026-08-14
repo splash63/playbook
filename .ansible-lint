@@ -1,0 +1,7 @@
+---
+# External roles pulled in via requirements.yml are out of scope for our
+# linting - we don't own their code and shouldn't patch it locally.
+exclude_paths:
+  - roles/clickhouse/
+  - roles/vector/
+  - roles/lighthouse/

@@ -1,0 +1,4 @@
+---
+vector_version: "0.46.0"
+vector_source: journald
+vector_sink_type: console
