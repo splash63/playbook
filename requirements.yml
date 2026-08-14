@@ -4,12 +4,12 @@
     version: "1.13"
     name: clickhouse
 
-  - src: git@github.com:<your-username>/ansible-role-vector.git
+  - src: git@github.com:splash63/ansible-role-vector.git
     scm: git
     version: "1.0.0"
     name: vector
 
-  - src: git@github.com:<your-username>/ansible-role-lighthouse.git
+  - src: git@github.com:splash63/ansible-role-lighthouse.git
     scm: git
     version: "1.0.0"
     name: lighthouse

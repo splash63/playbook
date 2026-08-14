@@ -2,14 +2,14 @@
 clickhouse:
   hosts:
     clickhouse-01:
-      ansible_host: <IP_here>
+      ansible_host: 158.160.11.237
 
 vector:
   hosts:
     vector-01:
-      ansible_host: <IP_here>
+      ansible_host: 89.169.187.251
 
 lighthouse:
   hosts:
     lighthouse-01:
-      ansible_host: <IP_here>
+      ansible_host: 130.193.40.106
